@@ -11,7 +11,7 @@ obj/
 .vs/
 
 # Build output: the SPA is built into the API's wwwroot
-server/src/Kanban.Api/wwwroot/
+server/src/FlowDesk.Api/wwwroot/
 
 # Runtime data: SQLite database and Data Protection keys (secrets!)
 App_Data/

@@ -38,7 +38,7 @@ export default function Workspace({ user, theme, onTheme, onSignOut }) {
   const searchRef = useRef(null)
 
   useEffect(() => {
-    if (board?.name) document.title = `${board.name} · Kanban Studio`
+    if (board?.name) document.title = `${board.name} · FlowDesk`
   }, [board?.name])
 
   // On small screens the sidebar is an overlay: close it after picking something.

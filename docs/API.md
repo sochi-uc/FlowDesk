@@ -6,8 +6,8 @@ Base path: `/api`. Request and response bodies are JSON in camelCase.
 
 | Rule | Detail |
 |---|---|
-| Authentication | ASP.NET Identity cookie (`__Host-kanban` in production, `kanban.sid` in development). HttpOnly, SameSite=Strict, 8 h sliding. |
-| CSRF header | Every `POST`/`PUT`/`PATCH`/`DELETE` **must** send `X-Kanban-Client: web`. If an `Origin` header is present it must match the host. Otherwise the response is `403`. |
+| Authentication | ASP.NET Identity cookie (`__Host-flowdesk` in production, `flowdesk.sid` in development). HttpOnly, SameSite=Strict, 8 h sliding. |
+| CSRF header | Every `POST`/`PUT`/`PATCH`/`DELETE` **must** send `X-FlowDesk-Client: web`. If an `Origin` header is present it must match the host. Otherwise the response is `403`. |
 | Unknown fields | Rejected with `400`. Send only the documented properties. |
 | Errors | [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) ProblemDetails. Validation errors carry `errors: { field: [message] }`. |
 | Not yours = not found | Ids that don't exist **and** ids that belong to someone else both return `404`. |
@@ -92,7 +92,7 @@ Five failed logins lock the account for 15 minutes.
 
 ```powershell
 $s = New-Object Microsoft.PowerShell.Commands.WebRequestSession
-$h = @{ 'X-Kanban-Client' = 'web' }
+$h = @{ 'X-FlowDesk-Client' = 'web' }
 Invoke-RestMethod http://localhost:5080/api/auth/login -Method Post -WebSession $s -Headers $h -ContentType 'application/json' -Body '{"email":"you@example.com","password":"your passphrase"}'
 Invoke-RestMethod http://localhost:5080/api/board -WebSession $s
 ```

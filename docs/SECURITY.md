@@ -1,6 +1,6 @@
 # Security
 
-This document maps every control to the OWASP Top 10 (2021) and the OWASP API Security Top 10, and to the test that proves it. All tests are HTTP-level: they go through the real middleware pipeline, in `server/tests/Kanban.Tests/SecurityTests.cs`.
+This document maps every control to the OWASP Top 10 (2021) and the OWASP API Security Top 10, and to the test that proves it. All tests are HTTP-level: they go through the real middleware pipeline, in `server/tests/FlowDesk.Tests/SecurityTests.cs`.
 
 ## Threat model in one paragraph
 
@@ -12,7 +12,7 @@ A logged-in user must never read or change another user's data. An attacker on a
 |---|---|---|---|
 | **A01** Access control | Deny by default: a fallback policy requires an authenticated user on every endpoint. Only auth, health and static files opt out. | `Program.cs` `SetFallbackPolicy` | `A01_Anonymous_requests_are_rejected` |
 | **A01** IDOR | Owner id is read **only** from the cookie principal, and every lookup goes through the owner's board. Foreign ids return 404. | `BoardEndpoints.Owner`, `IBoardRepository.GetForOwnerAsync` | `A01_User_cannot_read_modify_or_delete_another_users_task` |
-| **A01** CSRF | (1) `SameSite=Strict` cookie. (2) A required custom header `X-Kanban-Client`, which a cross-site form can't send and a cross-site fetch can't send without a CORS preflight, and no CORS policy exists. (3) `Origin` must match the host. | `CsrfGuardMiddleware.cs` | `CSRF_State_change_without_client_header_is_blocked`, `CSRF_Cross_origin_request_is_blocked` |
+| **A01** CSRF | (1) `SameSite=Strict` cookie. (2) A required custom header `X-FlowDesk-Client`, which a cross-site form can't send and a cross-site fetch can't send without a CORS preflight, and no CORS policy exists. (3) `Origin` must match the host. | `CsrfGuardMiddleware.cs` | `CSRF_State_change_without_client_header_is_blocked`, `CSRF_Cross_origin_request_is_blocked` |
 | **A02** Crypto | Identity PBKDF2-HMAC-SHA512 password hashing. Auth cookie encrypted by Data Protection, with the key ring DPAPI-protected at rest on Windows. HSTS for 1 year with preload; HTTPS redirect. `__Host-` cookie prefix in production. | `Infrastructure/DependencyInjection.cs`, `Program.cs` | `A07_Session_cookie_is_httponly_and_samesite_strict` |
 | **A03** Injection | EF Core parameterises every query. Enums, dates and numbers are parsed against explicit allow-lists (`WireFormat`), never `Enum.Parse` on raw input. | `WireFormat.cs`, `Rules.cs` | `A03_Invalid_input_returns_validation_problem` (5 cases), `A03_Oversized_title_is_rejected` |
 | **A03** XSS | React escapes all output, and there is no `dangerouslySetInnerHTML`. The CSP allows `script-src 'self'` with no inline scripts and no third-party origins. Fonts are system fonts, so there is no CDN. | `SecurityHeadersMiddleware.cs`, `vite.config.js` (no inlined assets) | `A05_Security_headers_are_present_and_server_is_not_advertised` |

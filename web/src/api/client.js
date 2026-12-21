@@ -1,6 +1,6 @@
 // Sent on every request. The API rejects state-changing calls without it (CSRF guard): a cross-site
 // form cannot set custom headers, and a cross-site fetch would need a CORS preflight the API never grants.
-const CLIENT_HEADER = { 'X-Kanban-Client': 'web' }
+const CLIENT_HEADER = { 'X-FlowDesk-Client': 'web' }
 
 export class ApiError extends Error {
   constructor(status, problem) {
