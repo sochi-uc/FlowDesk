@@ -35,7 +35,7 @@ export default function AuthScreen({ onAuthenticated }) {
         <div className="auth-mark">
           <BrandMark size={56} />
         </div>
-        <h1 className="auth-title">Kanban Studio</h1>
+        <h1 className="auth-title">FlowDesk</h1>
         <p className="auth-sub">{isRegister ? 'Create your workspace' : 'Sign in to your board'}</p>
 
         <form className="auth-form" onSubmit={submit} noValidate={false}>

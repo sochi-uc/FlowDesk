@@ -3,7 +3,7 @@ import { LANES } from '../../lib/meta'
 import Icon, { StatusIcon } from '../../ui/Icon'
 import TaskCard from './TaskCard'
 
-const DRAG_TYPE = 'application/x-kanban-task'
+const DRAG_TYPE = 'application/x-flowdesk-task'
 
 /** Inline "add a card" composer: Enter adds and stays open for the next one, Esc closes. */
 function Composer({ laneLabel, onCreate, onClose }) {

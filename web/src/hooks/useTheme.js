@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 
-const KEY = 'kanban.theme'
+const KEY = 'flowdesk.theme'
 const ORDER = ['system', 'light', 'dark']
 
 function read() {

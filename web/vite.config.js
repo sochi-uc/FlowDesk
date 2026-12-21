@@ -15,7 +15,7 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: '../server/src/Kanban.Api/wwwroot',
+    outDir: '../server/src/FlowDesk.Api/wwwroot',
     emptyOutDir: true,
     target: 'es2022',
     sourcemap: false,

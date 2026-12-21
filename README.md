@@ -2,9 +2,9 @@
 
 <img src="web/public/favicon.svg" width="72" alt="" />
 
-# Kanban Studio
+# FlowDesk
 
-**A fast, secure task board with a Liquid Glass interface.**
+**A fast, secure sprint and task board with a Liquid Glass interface.**
 React 19 · ASP.NET Core 10 · EF Core · ASP.NET Identity
 
 </div>
@@ -36,7 +36,7 @@ npm --prefix web run build
 ```
 
 ```powershell
-dotnet run --project server/src/Kanban.Api --launch-profile http
+dotnet run --project server/src/FlowDesk.Api --launch-profile http
 ```
 
 Open **http://localhost:5080** and create an account. Your board comes with a few starter cards that show you around.

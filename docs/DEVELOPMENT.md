@@ -18,7 +18,7 @@ dotnet tool restore --tool-manifest server/dotnet-tools.json
 
 ```powershell
 npm --prefix web run build
-dotnet run --project server/src/Kanban.Api --launch-profile http
+dotnet run --project server/src/FlowDesk.Api --launch-profile http
 ```
 
 Then open http://localhost:5080.
@@ -41,11 +41,11 @@ The tests boot the real app against a throwaway SQLite file, so they need nothin
 
 ## Changing the data model
 
-1. Edit the domain (`server/src/Kanban.Domain`) and its EF mapping (`Infrastructure/Persistence/KanbanDbContext.cs`).
+1. Edit the domain (`server/src/FlowDesk.Domain`) and its EF mapping (`Infrastructure/Persistence/FlowDeskDbContext.cs`).
 2. Add a migration:
 
    ```powershell
-   dotnet ef migrations add <Name> --project server/src/Kanban.Infrastructure --startup-project server/src/Kanban.Api --output-dir Persistence/Migrations
+   dotnet ef migrations add <Name> --project server/src/FlowDesk.Infrastructure --startup-project server/src/FlowDesk.Api --output-dir Persistence/Migrations
    ```
 
 3. Run the app. Migrations apply at startup.
@@ -76,4 +76,4 @@ Use `ui/Select.jsx` with an option set from `lib/options.jsx`. Don't add a nativ
 
 ## Resetting local data
 
-Stop the API and delete `server/src/Kanban.Api/App_Data/kanban.db*`. Keep `App_Data/keys` unless you also want to sign everyone out.
+Stop the API and delete `server/src/FlowDesk.Api/App_Data/flowdesk.db*`. Keep `App_Data/keys` unless you also want to sign everyone out.

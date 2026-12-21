@@ -1,9 +1,9 @@
 {
-  "name": "kanban-studio-web",
+  "name": "flowdesk-web",
   "private": true,
   "version": "2.0.0",
   "type": "module",
-  "description": "Kanban Studio web client: React 19 + Vite, Liquid Glass UI, served by the ASP.NET Core 10 API.",
+  "description": "FlowDesk web client: React 19 + Vite, Liquid Glass UI, served by the ASP.NET Core 10 API.",
   "engines": {
     "node": ">=20.19"
   },

@@ -1,6 +1,6 @@
 # Architecture
 
-Kanban Studio is a single deployable: an ASP.NET Core 10 API that also serves the React SPA from its `wwwroot`. The browser only ever talks to **one origin**, which is what makes the cookie-based security model simple and strong (see [SECURITY.md](SECURITY.md)).
+FlowDesk is a single deployable: an ASP.NET Core 10 API that also serves the React SPA from its `wwwroot`. The browser only ever talks to **one origin**, which is what makes the cookie-based security model simple and strong (see [SECURITY.md](SECURITY.md)).
 
 ```mermaid
 flowchart LR
@@ -11,7 +11,7 @@ flowchart LR
 
   Client -- "HTTPS · same origin<br/>HttpOnly SameSite=Strict cookie" --> MW
 
-  subgraph Server["Kanban.Api (one process)"]
+  subgraph Server["FlowDesk.Api (one process)"]
     MW[Middleware pipeline] --> EP[Minimal API endpoints]
     EP --> SVC[Application<br/>BoardService]
     SVC --> DOM[Domain<br/>Board aggregate]
@@ -28,11 +28,11 @@ Dependencies point inward only. The domain knows nothing about HTTP or EF Core.
 
 | Project | Responsibility | Depends on |
 |---|---|---|
-| `Kanban.Domain` | The `Board` aggregate (`SprintTask`, `Subtask`, `BoardMember`), every invariant and limit (`Rules`), `DomainException` | nothing |
-| `Kanban.Application` | Use cases (`BoardService`), wire contracts (DTOs), allow-list parsing (`WireFormat`), onboarding seed, `Result<T>` | Domain |
-| `Kanban.Infrastructure` | `KanbanDbContext` (EF Core + ASP.NET Identity), `BoardRepository`, migrations | Application |
-| `Kanban.Api` | Host, middleware, endpoints, auth, rate limiting, static SPA | Infrastructure |
-| `Kanban.Tests` | Domain unit tests and HTTP integration tests through the real pipeline | Api |
+| `FlowDesk.Domain` | The `Board` aggregate (`SprintTask`, `Subtask`, `BoardMember`), every invariant and limit (`Rules`), `DomainException` | nothing |
+| `FlowDesk.Application` | Use cases (`BoardService`), wire contracts (DTOs), allow-list parsing (`WireFormat`), onboarding seed, `Result<T>` | Domain |
+| `FlowDesk.Infrastructure` | `FlowDeskDbContext` (EF Core + ASP.NET Identity), `BoardRepository`, migrations | Application |
+| `FlowDesk.Api` | Host, middleware, endpoints, auth, rate limiting, static SPA | Infrastructure |
+| `FlowDesk.Tests` | Domain unit tests and HTTP integration tests through the real pipeline | Api |
 
 ### Why a single aggregate
 
@@ -66,8 +66,8 @@ sequenceDiagram
 
 ### Persistence
 
-- EF Core 10 on SQLite (`App_Data/kanban.db`). Members and subtasks are **owned collections** with explicit `Position` columns, because relational stores don't preserve list order.
-- Migrations live in `Kanban.Infrastructure/Persistence/Migrations` and run at startup (`Database:MigrateOnStartup`, default `true`).
+- EF Core 10 on SQLite (`App_Data/flowdesk.db`). Members and subtasks are **owned collections** with explicit `Position` columns, because relational stores don't preserve list order.
+- Migrations live in `FlowDesk.Infrastructure/Persistence/Migrations` and run at startup (`Database:MigrateOnStartup`, default `true`).
 - To switch to PostgreSQL, SQL Server or MySQL, replace `UseSqlite` in `Infrastructure/DependencyInjection.cs`, add the provider package and regenerate migrations. Nothing else changes.
 
 ## Frontend

@@ -48,7 +48,7 @@ export default function Sidebar({
         <div className="sidebar-head">
           <div className="brand">
             <BrandMark size={30} />
-            <span className="brand-name">Kanban Studio</span>
+            <span className="brand-name">FlowDesk</span>
           </div>
           <button type="button" className="icon-btn" onClick={onClose} aria-label="Hide sidebar" title="Hide sidebar  [">
             <Icon name="sidebar" />
